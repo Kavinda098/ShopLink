@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Seller Dashboard</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Swiper CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+        <style>
+            .products-scrollbar::-webkit-scrollbar {
+                width: 18px;
+            }
+            .products-scrollbar::-webkit-scrollbar-thumb {
+                background: #fb923c;
+                border-radius: 8px;
+                border: 4px solid #fff;
+            }
+            .products-scrollbar::-webkit-scrollbar-track {
+                background: #f3f4f6;
+                border-radius: 8px;
+            }
+            .products-scrollbar {
+                scrollbar-width: thick;
+                scrollbar-color: #fb923c #f3f4f6;
+            }
+            .swiper {
+                padding-bottom: 2.5rem;
+            }
+            .swiper-button-next, .swiper-button-prev {
+                color: #fb923c;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-100" onload="loadData();">
+
+        <!-- Sidebar -->
+        <nav id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-gray-800 text-white p-6 flex flex-col gap-4 shadow-lg z-50 transform transition-transform duration-300 ease-in-out -translate-x-full md:translate-x-0">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-2xl font-bold text-orange-400">Admin Dashboard</h1>
+                <button id="closeSidebar" class="md:hidden text-white text-2xl" aria-label="Close sidebar">✕</button>
+            </div>
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out bg-orange-500 scale-105" data-section="Overview">
+                <span class="text-xl">📊</span>
+                <span class="text-base font-medium">Overview</span>
+            </button>
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" data-section="Products">
+                <span class="text-xl">📦</span>
+                <span class="text-base font-medium">Products</span>
+            </button>
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" data-section="Orders">
+                <span class="text-xl">📃</span>
+                <span class="text-base font-medium">Orders</span>
+            </button>
+            <!-- User Account Icon -->
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" data-section="Earnings">
+                <span class="text-[20px]">👤</span>
+                <span class="text-base font-medium">My Account</span>
+            </button>
+
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" data-section="Reviews">
+                <span class="text-[20px]">📈</span>
+                <span class="text-base font-medium">Analysis</span>
+            </button>
+
+
+
+            <button class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" data-section="Store">
+                <span class="text-xl">🏪</span>
+                <span class="text-base font-medium">Store</span>
+            </button>
+            <button 
+                class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-300 ease-in-out hover:bg-orange-500 hover:scale-105" 
+                data-section="Logout"
+                onclick="signout()"
+                >
+                <span class="text-xl">🚪</span>
+                <span class="text-base font-medium">Logout</span>
+            </button>
+        </nav>
+
+        <!-- Mobile open sidebar button -->
+        <button id="openSidebar" class="md:hidden fixed top-4 left-4 z-50 bg-orange-500 text-white p-2 rounded-lg hover:bg-orange-600 transition-colors duration-300 text-xl">
+            ☰
+        </button>
+
+        <!-- Main content area -->
+        <main class="flex flex-col min-h-screen md:ml-64 transition-all duration-300 pt-12 md:pt-0 max-w-full" id="mainContent">
+            <!-- Overview Section (default) -->
+            <section data-section="Overview" class="section-block w-full max-w-7xl mx-auto px-4 py-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-orange-600">Overview</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadowබ
+
+                         System: shadow-md hover:shadow-lg transition-shadow duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-700">Total Sales</h3>
+                        <p class="text-lg sm:text-xl md:text-2xl font-bold text-orange-600" id="totalSales">$12,345</p>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-700">Orders</h3>
+                        <p class="text-lg sm:text-xl md:text-2xl font-bold text-orange-600" id="orders">127</p>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-700">Total Customers</h3>
+                        <p class="text-lg sm:text-xl md:text-2xl font-bold text-orange-600" id="tottalCustomer">1,234</p>
+                    </div>
+                </div>
+
+                <!--Chart Show-->
+                <!--Total Sales Line Chart-->
+                <div>
+                    <canvas id="myChart" width="600" height="300"></canvas>
+                </div>
+                <!--Total Sales Line Chart-->
+                <!--Chart Show-->
+            </section>
+            <!-- Products Section -->
+            <section data-section="Products" class="section-block w-full max-w-7xl mx-auto px-2 sm:px-4 py-8 hidden">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-orange-600">Product Management</h2>
+                <div class="w-full mb-6">
+                    <button id="toggleAddProduct"
+                            class="w-full flex items-center justify-center gap-3 bg-orange-500 text-white px-6 py-3 rounded-xl text-lg font-semibold shadow hover:bg-orange-600 transition-colors duration-300 border-2 border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-200"
+                            style="letter-spacing:0.02em;">
+                        <span id="addProductBtnIcon" class="transition-transform duration-300 text-2xl">＋</span>
+                        <span id="toggleAddProductText">Expand Add Product</span>
+                    </button>
+                </div>
+                <!-- Add Product Expandable Section, now FULL WIDTH -->
+                <div id="addProductSection" class="w-full bg-white rounded-2xl shadow-xl mb-10 p-4 sm:p-8 hidden border border-orange-100">
+                    <h3 class="text-xl md:text-2xl font-bold text-orange-600 mb-6 text-center">Add a New Product</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Category</label>
+                            <select name="catergory" id="catergory" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Category</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Brand</label>
+                            <select name="brand" id="brand" onchange="loadModel();" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Brand</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Model</label>
+                            <select name="modelSelecter" id="modelSelecter" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Model</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="title" name="title" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base" placeholder="Enter product title" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea name="description" id="description" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base" rows="3" placeholder="Enter product description"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Storage</label>
+                            <select name="storage" id="storage" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Storage</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Color</label>
+                            <select name="color" id="color" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Color</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Condition</label>
+                            <select name="condition" id="condition" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base">
+                                <option value="0">Select Condition</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Price ($)</label>
+                            <input type="number" name="price" id="price" min="0" step="0.01" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base" placeholder="Enter price" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Quantity</label>
+                            <input type="number" name="qty" id="qty" min="0" class="mt-1 block w-full p-2 border rounded-lg focus:ring-orange-500 focus:border-orange-500 text-base" placeholder="Enter quantity" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Upload Images (up to 3)</label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="file" id="img1" name="image1" accept="image/*" class="block w-full sm:w-1/3" />
+                                <input type="file" id="img2" name="image2" accept="image/*" class="block w-full sm:w-1/3" />
+                                <input type="file" id="img3" name="image3" accept="image/*" class="block w-full sm:w-1/3" />
+                            </div>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end gap-4 mt-2">
+                            <button type="button" id="collapseAddProduct" class="px-5 py-2 text-orange-500 hover:underline text-base font-semibold">Collapse</button>
+                            <button type="submit" class="px-5 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors duration-300 text-base font-semibold shadow" onclick="SaveProduct();">Add Product to Listing</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Cards Swiper Area -->
+                <div class="w-full">
+                    <div class="swiper myProductSwiper">
+                        <div class="swiper-wrapper" id="productDataWrapper">
+                            <!-- Example Product Card Slide -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 w-full max-w-xs mx-auto">
+                                    <div class="w-full h-32 sm:h-40 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-500 text-base">
+                                        No Image
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-700">Product Name</h3>
+                                    <p class="text-gray-600 text-base">Brand: Apple</p>
+                                    <p class="text-gray-600 text-base">Storage: 128GB</p>
+                                    <p class="text-gray-600 text-base">Color: Black</p>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                        Edit Product
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Add more .swiper-slide blocks for more products -->
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+
+                <!--Add Category-->
+                <div class="p-6 space-y-10 w-full max-w-3xl mx-auto">
+                    <!-- Add Category -->
+                    <div class="space-y-4 border border-gray-300 rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-900">Add New Category</h2>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1" for="categoryName">Category Name</label>
+                            <input
+                                type="text"
+                                id="categoryName"
+                                name="categoryName"
+                                placeholder="e.g. Smartphones"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm transition"
+                                />
+                        </div>
+                        <button onclick="addCatergory();"
+                                type="submit"
+                                class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg transition duration-200 shadow-md"
+                                >
+                            Add Category
+                        </button>
+                    </div>
+
+                    <!-- Add Brand -->
+                    <div class="space-y-4 border border-gray-300 rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-900">Add New Brand</h2>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1" for="brandName">Brand Name</label>
+                            <input
+                                type="text"
+                                id="brandName"
+                                name="brandName"
+                                placeholder="e.g. Apple"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm transition"
+                                required
+                                />
+                        </div>
+                        <button onclick="addBrand();"
+                                type="submit"
+                                class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg transition duration-200 shadow-md"
+                                >
+                            Add Brand
+                        </button>
+                    </div>
+
+                    <!-- Add Model -->
+                    <div class="space-y-4 border border-gray-300 rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-900">Add New Model</h2>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1" for="modelName">Model Name</label>
+                            <input
+                                type="text"
+                                id="modelName"
+                                name="modelName"
+                                placeholder="e.g. iPhone 16 Pro Max"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm transition"
+                                />
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1" for="modelBrand">Brand</label>
+                            <select
+                                id="modelBrand"
+                                name="modelBrand"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm transition"
+                                >
+                                <option value="0" disabled selected>Select a brand</option>
+                            </select>
+                        </div>
+                        <button onclick="addModel();"
+                                type="submit"
+                                class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg transition duration-200 shadow-md"
+                                >
+                            Add Model
+                        </button>
+                    </div>
+                </div>
+                <!--Add Category-->
+            </section>
+            <!-- Orders Section -->
+            <section data-section="Orders" class="section-block w-full max-w-7xl mx-auto px-4 py-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl md:text-3xl font-bold text-orange-600">Order Management</h2>
+                    <div class="space-x-2">
+                        <button id="printOrdersBtn" class="px-3 py-1 border rounded text-sm">Print Orders</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md overflow-x-auto">
+                    <table id="ordersTable" class="w-full text-left text-base">
+                        <thead>
+                            <tr class="text-gray-600 border-b">
+                                <th class="py-3 px-2">Order ID</th>
+                                <th class="py-3 px-2">Customer Name</th>
+                                <th class="py-3 px-2">Order Total</th>
+                                <th class="py-3 px-2">Created At</th>
+                                <th class="py-3 px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTbody"><!-- JS will populate --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Order Items Modal -->
+            <div id="orderModal" class="fixed inset-0 hidden flex items-center justify-center z-50">
+                <div class="absolute inset-0 bg-black opacity-40"></div>
+                <div class="bg-white rounded-lg p-6 w-full max-w-3xl z-60 relative mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 id="orderModalTitle" class="text-xl font-semibold text-orange-600">Order Items</h3>
+                        <div class="space-x-2">
+                            <button id="printOrderItemsBtn" class="px-3 py-1 border rounded text-sm">Print Items</button>
+                            <button id="closeOrderModal" class="px-3 py-1 border rounded text-sm">Close</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table id="orderItemsTable" class="w-full text-left">
+                            <thead>
+                                <tr class="text-gray-600 border-b">
+                                    <th class="py-2 px-2">#</th>
+                                    <th class="py-2 px-2">Product</th>
+                                    <th class="py-2 px-2">Unit Price</th>
+                                    <th class="py-2 px-2">Qty</th>
+                                    <th class="py-2 px-2">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderItemsTbody"><!-- JS will populate --></tbody>
+                            <tfoot>
+                                <tr class="border-t">
+                                    <td colspan="4" class="py-2 px-2 text-right font-semibold">Total:</td>
+                                    <td id="orderItemsTotal" class="py-2 px-2 font-semibold text-orange-600">0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Profile Section -->
+            <section data-section="Earnings" class="section-block w-full max-w-3xl mx-auto px-6 py-10 bg-gray-50 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-extrabold mb-8 text-orange-600 tracking-wide">My Account</h2>
+                <div class="bg-white p-8 rounded-2xl shadow-md space-y-7">
+                    <div>
+                        <label for="firstName" class="block mb-2 font-semibold text-gray-800 tracking-wide">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter first name"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-orange-300 focus:border-orange-500 transition transform duration-200 hover:scale-[1.02]" />
+                    </div>
+                    <div>
+                        <label for="lastName" class="block mb-2 font-semibold text-gray-800 tracking-wide">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter last name"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-orange-300 focus:border-orange-500 transition transform duration-200 hover:scale-[1.02]" />
+                    </div>
+                    <div>
+                        <label for="currentPassword" class="block mb-2 font-semibold text-gray-800 tracking-wide">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-orange-300 focus:border-orange-500 transition transform duration-200 hover:scale-[1.02]" />
+                    </div>
+                    <div>
+                        <label for="newPassword" class="block mb-2 font-semibold text-gray-800 tracking-wide">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-orange-300 focus:border-orange-500 transition transform duration-200 hover:scale-[1.02]" />
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block mb-2 font-semibold text-gray-800 tracking-wide">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-orange-300 focus:border-orange-500 transition transform duration-200 hover:scale-[1.02]" />
+                    </div>
+                    <button type="submit" onclick="submitUpdateProfile()"
+                            class="w-full bg-orange-500 text-white py-4 rounded-xl hover:bg-orange-600 shadow-lg hover:shadow-orange-400/50 transition duration-300 font-semibold tracking-wide text-lg">
+                        Update Profile
+                    </button>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section data-section="Reviews" class="section-block w-full max-w-7xl mx-auto px-4 py-8">
+  <h2 class="text-2xl md:text-3xl font-bold mb-6 text-orange-600">Sales Analytics</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white p-4 rounded-lg shadow-md flex justify-center items-center">
+      <canvas id="mostSoldProductsChart" class="w-full max-w-full" style="height: 350px;"></canvas>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex justify-center items-center">
+      <canvas id="customersByCityChart" class="w-full max-w-full" style="height: 350px;"></canvas>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex justify-center items-center">
+      <canvas id="ordersPerMonthChart" class="w-full max-w-full" style="height: 350px;"></canvas>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex justify-center items-center">
+      <canvas id="revenueByCategoryChart" class="w-full max-w-full" style="height: 350px;"></canvas>
+    </div>
+  </div>
+</section>
+
+
+
+
+            <!-- Store Section -->
+
+            <section data-section="Store" class="section-block w-full max-w-7xl mx-auto px-4 py-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-orange-600"> Store </h2>
+
+
+                <!-- Product Cards Grid -->
+                <!-- Product Card Example -->
+                <div id="main_store_Product_card"
+                     class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">                        <img src="https://via.placeholder.com/300x200" alt="Product Image" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Smartphone X</h3>
+                        <p class="text-sm text-gray-600">Brand: TechTrend</p>
+                        <p class="text-sm text-gray-600">Storage: 128GB</p>
+                        <p class="text-sm text-gray-600">Color: Midnight Blue</p>
+                        <span class="inline-block mt-2 px-3 py-1 text-xs font-medium text-white bg-green-500 rounded-full">In Stock</span>
+                        <button class="mt-4 w-full bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors duration-300 text-base" onclick="openModal('product1')">
+                            Update Product
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Modal for Updating Product -->
+                <div id="productModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center hidden">
+                    <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                        <h3 class="text-xl font-bold text-orange-600 mb-4">Update Product</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Product Title</label>
+                                <input id="modal_product_title" type="text" value="Smartphone X" disabled class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md text-gray-800">
+                            </div>
+                            <div>
+                                <label  class="block text-sm font-medium text-gray-700">Brand</label>
+                                <input id="modal_product_brand" type="text" value="TechTrend" disabled class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Color</label>
+                                <select id="model_color" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                    <option value="0">Select color</option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Storage</label>
+                                <select id="model_storage" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                    <option value="0">Select Storage</option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Quantity</label>
+                                <input  id="modal_product_qty"  type="number" value="10" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Price</label>
+                                <input id="modal_product_price" type="text" value="$599.99" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button class="px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 transition-colors duration-300" onclick="closeModal()">Cancel</button>
+                            <button class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors duration-300" onclick="updateProduct()">Update Product</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Swiper JS -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="js/seller-dashboard.js"></script>
+        <script src="js/addproduct.js"></script>
+        <script src="js/adminsignout.js"></script>
+        <script src="js/overview.js"></script>
+        <script src="js/catergory_brand_model.js"></script>
+        <script src="js/store.js"></script>
+        <script src="js/orderdata.js"></script>
+        <script src="js/updateadminprofile.js"></script>
+        <script src="js/salses_chart.js"></script>
+
+    </body>
+</html>

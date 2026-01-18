@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!--<link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+        <title>ShopLink|Product Detail</title>
+        <link rel="icon" type="image/png" sizes="16x16" href="resources/Screenshot_2025-07-13_200158-removebg-preview.png">
+        <link rel="stylesheet" href="css/style.css">
+        <style>
+            /* Custom styles for smoother dropdown and form transitions */
+            .dropdown-menu {
+                transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+                transform-origin: top;
+                opacity: 0;
+                transform: scaleY(0.95);
+                visibility: hidden;
+                pointer-events: none;
+                position: absolute;
+                z-index: 50;
+            }
+            .dropdown-menu.show {
+                transform: scaleY(1);
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .form-control {
+                transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            }
+            @keyframes custom-pulse {
+                0% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                50% {
+                    transform: scale(0.9);
+                    opacity: 0.7;
+                }
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+            .animate-custom-pulse {
+                animation: custom-pulse 1.5s infinite ease-in-out;
+            }
+            /* Side cart panel styles */
+            #drawer-right-example {
+                transition: transform 0.3s ease-in-out;
+                transform: translateX(100%);
+                z-index: 60;
+            }
+            #drawer-right-example.open {
+                transform: translateX(0);
+            }
+            #drawer-right-example::-webkit-scrollbar {
+                width: 8px;
+            }
+            #drawer-right-example::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+            #drawer-right-example::-webkit-scrollbar-thumb {
+                background: #f97316;
+                border-radius: 4px;
+            }
+            #drawer-right-example::-webkit-scrollbar-thumb:hover {
+                background: #ea580c;
+            }
+            #cartBackdrop {
+                transition: opacity 0.3s ease-in-out;
+                opacity: 0;
+                pointer-events: none;
+            }
+            #cartBackdrop.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .cart-button {
+                transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            }
+            .cart-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .quantity-btn {
+                transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            }
+            .quantity-btn:hover {
+                transform: scale(1.2);
+            }
+            .remove-btn {
+                transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            }
+            .remove-btn:hover {
+                transform: scale(1.2);
+            }
+            /* Search modal styles */
+            #searchModal {
+                transition: opacity 0.3s ease-in-out;
+                opacity: 0;
+            }
+            #searchModal.open {
+                opacity: 1;
+            }
+            #searchModal .modal-content {
+                transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            #searchModal.open .modal-content {
+                transform: scale(1);
+                opacity: 1;
+            }
+            /* Up button styles */
+            #scrollUpBtn {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 50;
+                background-color: #f97316;
+                color: white;
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out, transform 0.3s ease-in-out;
+            }
+            #scrollUpBtn.visible {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            #scrollUpBtn:hover {
+                background-color: #ea580c;
+                transform: scale(1.1);
+            }
+            .fade-in {
+                animation: fadeIn 0.7s cubic-bezier(0.4,0,0.2,1);
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .pop {
+                animation: pop 0.35s cubic-bezier(0.4,0,0.2,1);
+            }
+            @keyframes pop {
+                0% {
+                    transform: scale(0.94);
+                }
+                70% {
+                    transform: scale(1.03);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+            .image-fade {
+                animation: imageFade 0.5s cubic-bezier(0.4,0,0.2,1);
+            }
+            @keyframes imageFade {
+                from {
+                    opacity: 0;
+                    transform: scale(0.96);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            .star {
+                font-size: 1.5rem;
+                color: #d1d5db;
+                cursor: pointer;
+                transition: color 0.15s;
+                user-select: none;
+            }
+            .star.selected, .star.hovered {
+                color: #f59e42;
+            }
+            /* Ensure dropdowns appear outside navbar */
+            .dropdown-menu {
+                position: absolute;
+                top: 100%;
+                z-index: 50;
+            }
+        </style>
+    </head>
+    <body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 min-h-screen" onload="loadData();">
+        <!-- Navbar -->
+        <nav class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+                <a href="index.html" class="flex items-center rtl:space-x-reverse">
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-orange-700 ml-2">ShopLink</span>
+                </a>
+                <div class="hidden md:flex justify-center flex-1 px-6 ml-9">
+                    <form class="max-w-2xl w-full" id="searchForm">
+                        <div class="flex relative">
+                            <!--                        <button id="dropdown-button" data-dropdown-toggle="dropdown" data-dropdown-trigger="hover"
+                                                            type="button"
+                                                            class="shrink-0 z-10 inline-flex items-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-orange-100 rounded-s-lg hover:bg-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-200 transition-colors duration-200">
+                                                        All categories
+                                                        <svg class="w-2.5 h-2.5 ms-2.5" fill="none" stroke="currentColor" stroke-width="2"
+                                                             viewBox="0 0 10 6">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="m1 1 4 4 4-4" />
+                                                        </svg>
+                                                    </button>-->
+                            <div id="dropdown"
+                                 class="z-10 hidden bg-white divide-y divide-orange-100 rounded-lg shadow-lg w-44 dropdown-menu left-0 top-full">
+                                <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdown-button">
+                                    <li><button type="button" class="inline-flex w-full px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Mockups</button></li>
+                                    <li><button type="button" class="inline-flex w-full px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Templates</button></li>
+                                    <li><button type="button" class="inline-flex w-full px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Design</button></li>
+                                    <li><button type="button" class="inline-flex w-full px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Logos</button></li>
+                                </ul>
+                            </div>
+                            <div class="relative w-full">
+                                <input type="search" id="search-dropdown"
+                                       class="block p-2.5 w-full z-20 text-sm text-gray-800 bg-orange-50 rounded-e-lg border border-gray-300 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200"
+                                       placeholder="Search..." required />
+                                <button type="submit"
+                                        class="absolute top-0 end-0 p-2.5 text-sm font-medium h-full text-white bg-orange-500 rounded-e-lg hover:bg-orange-600 focus:ring-2 focus:ring-orange-300 transition-colors duration-200">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                         viewBox="0 0 20 20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                    </svg>
+                                    <span class="sr-only">Search</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="flex items-center space-x-4 md:order-2 relative">
+                    <a href="#" id="cartButton" class="text-gray-700 hover:text-orange-800 relative transition-colors duration-200">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 7M7 13l-1.5 7h11L17 13M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+                        </svg>
+                        <span
+                            class="absolute -top-2 -right-2 inline-flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-orange-600 rounded-full animate-custom-pulse" id="cart-count"></span>
+                    </a>
+                    <!--                <a href="watchlist.html" class="text-gray-700 hover:text-orange-800 relative transition-colors duration-200">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                  d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 21.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364z" />
+                                        </svg>
+                                        <span
+                                            class="absolute -top-2 -right-2 inline-flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-orange-600 rounded-full animate-custom-pulse">1</span>
+                                    </a>-->
+                    <div id="verificationHidden" class="hidden md:block">
+                        <button
+                            class="text-orange-700 font-medium px-4 py-2 rounded-md hover:bg-orange-100 border border-orange-400 transition-colors duration-200"
+                            id="signin">Sign In</button>
+                        <button class="text-white font-medium px-4 py-2 rounded-md bg-orange-500 hover:bg-orange-600 transition-colors duration-200"
+                                id="signUp">Sign Up</button>
+                    </div>
+                    <div class="relative">
+                        <button id="dropdownAvatarNameButton"
+                                class="flex items-center text-sm pe-1 font-medium text-gray-900 rounded-full hover:text-orange-500 md:me-0 focus:ring-4 focus:ring-orange-200 transition-colors duration-200 hidden"
+                                type="button">
+                            <span class="sr-only">Open user menu</span>
+                            <img class="w-8 h-8 me-2 rounded-full ring-2 ring-orange-300" src="resources/profile_12901975.png" alt="user photo">
+                            <span id="name"></span>
+                            <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 10 6">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="m1 1 4 4 4-4" />
+                            </svg>
+                        </button>
+                        <div id="dropdownAvatarName"
+                             class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-lg w-44 dropdown-menu right-0 top-full">
+                            <div class="px-4 py-3 text-sm text-gray-900" id="userType">
+                                <div class="font-medium">Pro User</div>
+                            </div>
+                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownInformdropdownAvatarNameButtonationButton">
+                                <li>
+                                    <a href="userProfile.html"
+                                       class="block px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Profile Setting</a>
+                                </li>
+                                <!--                            <li>
+                                                                <a href="#"
+                                                                   class="block px-4 py-2 hover:bg-orange-100 transition-colors duration-150">Dashboard</a>
+                                                            </li>-->
+                                <!--                            <li class="" id="become-to-seller">
+                                                                <a href="sellerRegister.html"
+                                                                   class="block px-4 py-2 hover:bg-orange-100 transition-colors duration-150 ">Become a seller</a>
+                                                            </li>
+                                                            <li class="hidden" id="seller-dashboard">
+                                                                <a href="sellerdashboard.html"
+                                                                   class="block px-4 py-2 hover:bg-orange-100 transition-colors duration-150 ">Seller Dashboard</a>
+                                                            </li>-->
+                            </ul>
+                            <div class="py-2">
+                                <a href="#"
+                                   class="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-100 transition-colors duration-150" onclick="signout();">Sign out</a>
+                            </div>
+                        </div>
+                    </div>
+                    <button data-collapse-toggle="mobile-menu" type="button"
+                            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-orange-700 rounded-lg md:hidden hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-300 transition-colors duration-200"
+                            aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open menu</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="items-center justify-between hidden w-full md:hidden mt-4" id="mobile-menu">
+                    <form class="w-full px-4 mb-4" id="mobileSearchForm">
+                        <div class="flex relative">
+                            <button type="button" id="category-button-mobile"
+                                    class="shrink-0 z-10 inline-flex items-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-orange-100 rounded-s-lg hover:bg-orange-200 transition-colors duration-200">
+                                All categories
+                                <svg class="w-2.5 h-2.5 ms-2.5" fill="none" stroke="currentColor" stroke-width="2"
+                                     viewBox="0 0 10 6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M1 1l4 4 4-4" />
+                                </svg>
+                            </button>
+                            <div id="category-dropdown-mobile"
+                                 class="absolute left-0 top-full z-20 hidden bg-white rounded-md shadow-md w-40 dropdown-menu">
+                                <ul class="py-2 text-sm text-gray-700">
+                                    <li><button type="button" class="w-full px-4 py-2 text-left hover:bg-orange-100 transition-colors duration-150">Mockups</button></li>
+                                    <li><button type="button" class="w-full px-4 py-2 text-left hover:bg-orange-100 transition-colors duration-150">Templates</button></li>
+                                    <li><button type="button" class="w-full px-4 py-2 text-left hover:bg-orange-100 transition-colors duration-150">Design</button></li>
+                                    <li><button type="button" class="w-full px-4 py-2 text-left hover:bg-orange-100 transition-colors duration-150">Logos</button></li>
+                                </ul>
+                            </div>
+                            <div class="relative w-full">
+                                <input type="text" id="mobile-search-input"
+                                       class="block w-full p-2.5 pl-10 text-sm text-gray-800 bg-orange-50 rounded-e-lg border border-gray-300 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200"
+                                       placeholder="Search..." required>
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                    <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2"
+                                         viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mobile-auth-buttons" class="flex flex-col space-y-2 px-4 py-2 md:hidden">
+                        <button class="text-orange-700 font-medium px-4 py-2 rounded-md hover:bg-orange-100 border border-orange-400 transition-colors duration-200 w-full"
+                                id="signin-mobile">Sign In</button>
+                        <button class="text-white font-medium px-4 py-2 rounded-md bg-orange-500 hover:bg-orange-600 transition-colors duration-200 w-full"
+                                id="signUp-mobile">Sign Up</button>
+                    </div>
+                </div>
+        </nav>
+
+        <!--//search-->
+        <div id="cartBackdrop" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+        <div id="drawer-right-example" class="fixed top-0 right-0 z-60 h-screen p-4 overflow-y-auto transition-transform translate-x-full bg-white w-full sm:w-80" tabindex="-1" aria-labelledby="drawer-right-label">
+            <h5 id="drawer-right-label" class="inline-flex items-center mb-4 text-base font-semibold text-gray-800">
+                <svg class="w-4 h-4 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                </svg>Your Cart
+            </h5>
+            <button   type="button" data-drawer-hide="drawer-right-example" aria-controls="drawer-right-example" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 absolute top-2.5 end-2.5 inline-flex items-center justify-center">
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                </svg>
+                <span class="sr-only">Close menu</span>
+            </button>
+            <div class="flex-1 space-y-4" id="container">
+                <!-- Cart Items -->
+                <div class="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+                    <img src="resources/camera-Drones.png" alt="Camera Drone" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium text-gray-800">Camera Drone</h3>
+                        <p class="text-sm text-gray-500">$199.99</p>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <button class="text-gray-500 hover:text-orange-600 quantity-btn" onclick="updateQuantity('camera-drone', -1)">-</button>
+                            <span class="text-sm text-gray-800" id="quantity-camera-drone">1</span>
+                            <button class="text-gray-500 hover:text-orange-600 quantity-btn" onclick="updateQuantity('camera-drone', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="text-red-500 hover:text-red-600 remove-btn" onclick="removeItem('camera-drone')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+                    <img src="resources/JBL-flip-7.png" alt="JBL Flip 7" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium text-gray-800">JBL Flip 7</h3>
+                        <p class="text-sm text-gray-500">$129.99</p>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <button class="text-gray-500 hover:text-orange-600 quantity-btn" onclick="updateQuantity('jbl-flip-7', -1)">-</button>
+                            <span class="text-sm text-gray-800" id="quantity-jbl-flip-7">0</span>
+                            <button class="text-gray-500 hover:text-orange-600 quantity-btn" onclick="updateQuantity('jbl-flip-7', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="text-red-500 hover:text-red-600 remove-btn" onclick="removeItem('jbl-flip-7')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-4 mt-4">
+                <div class="flex justify-between text-lg font-semibold text-gray-800 mb-4">
+                    <span>Total:</span>
+                    <span id="cartTotal">_ _ _</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="cart.html" class="cart-button px-4 py-2 text-sm font-medium text-center text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-100">View Cart</a>
+                    <a href="cart.html" class="cart-button inline-flex items-center px-4 py-2 text-sm font-medium text-center text-white bg-orange-600 rounded-lg hover:bg-orange-700 focus:ring-4 focus:ring-orange-300">
+                        Proceed to Checkout
+                        <svg class="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Search Modal -->
+        <div id="searchModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+            <div class="modal-content relative bg-white p-6 rounded-xl shadow-2xl w-full max-w-2xl">
+                <button id="closeSearchModal" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold transition-colors duration-200">
+                    ×
+                </button>
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">Search Results</h2>
+                <div class="mb-4">
+                    <input type="text" id="modalSearchInput"
+                           class="block w-full p-2.5 text-sm text-gray-800 bg-orange-50 rounded-lg border border-gray-300 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200"
+                           placeholder="Search for products..." onkeyup="search();">
+                </div>
+                <div id="searchResults" class="space-y-4 max-h-[50vh] overflow-y-auto">
+                    <div id="search-main" class="max-h-96 overflow-y-auto bg-white rounded-md shadow-md">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--//search-->
+
+        <!-- Cart Backdrop -->
+        <div id="cartBackdrop" class="fixed inset-0 bg-black/50 z-60 hidden transition-opacity duration-300"></div>
+
+        <!-- Cart Side Panel -->
+        <div id="cartBackdrop" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+        <div id="drawer-right-example" class="fixed top-0 right-0 z-60 h-screen p-4 overflow-y-auto transition-transform translate-x-full bg-white w-full sm:w-80" tabindex="-1" aria-labelledby="drawer-right-label">
+            <h5 id="drawer-right-label" class="inline-flex items-center mb-4 text-base font-semibold text-gray-800">
+                <svg class="w-4 h-4 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                </svg>Your Cart
+            </h5>
+            <button   type="button" data-drawer-hide="drawer-right-example" aria-controls="drawer-right-example" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 absolute top-2.5 end-2.5 inline-flex items-center justify-center">
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                </svg>
+                <span class="sr-only">Close menu</span>
+            </button>
+            <div class="flex-1 space-y-4" id="container">
+
+                <h2 class="item-center font-medium text-gray-800">Your Cart is Empty</h2>
+            </div>
+            <div class="border-t border-gray-200 pt-4 mt-4">
+                <div class="flex justify-between text-lg font-semibold text-gray-800 mb-4">
+                    <span>Total:</span>
+                    <span id="cartTotal">_ _ _</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="cart.html" class="cart-button px-4 py-2 text-sm font-medium text-center text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-100">View Cart</a>
+                    <a href="cart.html" class="cart-button inline-flex items-center px-4 py-2 text-sm font-medium text-center text-white bg-orange-600 rounded-lg hover:bg-orange-700 focus:ring-4 focus:ring-orange-300">
+                        Proceed to Checkout
+                        <svg class="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--search model-->
+        <div id="searchModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+            <div class="modal-content relative bg-white p-6 rounded-xl shadow-2xl w-full max-w-2xl">
+                <button id="closeSearchModal" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold transition-colors duration-200">
+                    ×
+                </button>
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">Search Results</h2>
+                <div class="mb-4">
+                    <input type="text" id="modalSearchInput"
+                           class="block w-full p-2.5 text-sm text-gray-800 bg-orange-50 rounded-lg border border-gray-300 focus:ring-orange-400 focus:border-orange-400 transition-all duration-200"
+                           placeholder="Search for products..." onkeyup="search();">
+                </div>
+                <div id="searchResults" class="space-y-4 max-h-[50vh] overflow-y-auto">
+                    <div id="search-main" class="max-h-96 overflow-y-auto bg-white rounded-md shadow-md">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--search model-->
+        <!-- Sign In Overlay -->
+        <div id="signInOverlay" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden transition-opacity duration-300 ease-in-out opacity-0">
+            <div class="relative bg-white p-6 rounded-xl shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-300 ease-in-out">
+                <button id="closeBtn" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold transition-colors duration-200">
+                    ×
+                </button>
+                <h2 class="text-2xl text-center font-bold mb-6 text-gray-800">Sign In</h2>
+                <div>
+                    <label for="signinEmail" class="block text-sm font-semibold text-gray-700 mb-1">Email address</label>
+                    <input type="text" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                           id="signinEmail" aria-describedby="validationServer05Feedback">
+                    <div id="messageSign1" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                </div>
+                <div>
+                    <label for="signinPassword" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                    <input type="text" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                           id="signinPassword" aria-describedby="validationServer05Feedback">
+                    <div id="messageSign2" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                </div>
+                <div class="flex justify-center pt-2">
+                    <button type="submit" class="px-5 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700
+                            focus:outline-none focus:ring-2 focus:ring-orange-400 transition-colors duration-200" onclick="signIn();">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Overlay -->
+        <div id="signUpOverlay" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden transition-opacity duration-300 ease-in-out opacity-0">
+            <div class="relative bg-white p-8 rounded-lg shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-300 ease-in-out">
+                <button id="signUpCloseBtn" type="button"
+                        class="absolute top-4 right-4 text-gray-600 hover:text-orange-600 focus:outline-none transition-colors duration-200"
+                        aria-label="Close sign up form">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <h2 class="text-2xl text-center font-bold mb-4 text-gray-800">Sign Up</h2>
+                <p class="text-red-500 text-sm text-center mb-4" id="message"></p>
+                <div>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                        <div class="flex-1">
+                            <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-1">First Name</label>
+                            <input type="text" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                                   id="firstName" aria-describedby="validationServer05Feedback">
+                            <div id="message1" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                        </div>
+                        <div class="flex-1">
+                            <label for="lastName" class="block text-sm font-semibold text-gray-700 mb-1">Last Name</label>
+                            <input type="text" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                                   id="lastName" aria-describedby="validationServer05Feedback">
+                            <div id="message2" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                        <input type="email" id="email" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                               aria-describedby="validationServer05Feedback">
+                        <div id="message3" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                        <input type="password" id="password" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                               aria-describedby="validationServer05Feedback">
+                        <div id="message4" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-1">Re-Type Password</label>
+                        <input type="password" id="confirmPassword" class="form-control border-2 border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 hover:border-orange-400 transition-colors duration-200"
+                               aria-describedby="validationServer05Feedback">
+                        <div id="message5" class="invalid-feedback text-red-500 text-xs mt-1 hidden"></div>
+                    </div>
+                    <div class="flex justify-center">
+                        <button type="submit"
+                                class="px-6 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-400 transition-colors duration-200"
+                                onclick="signUp(event);"> Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Section -->
+        <div class="w-full max-w-5xl mx-auto px-2 md:px-8 py-6">
+            <div class="flex flex-col md:flex-row gap-8 bg-white rounded-3xl shadow-2xl fade-in pop overflow-hidden mb-12">
+                <!-- Images -->
+                <div class="md:w-1/2 flex flex-col items-center md:items-start p-6 bg-gradient-to-br from-blue-200/30 via-white to-blue-100">
+                    <div class="w-full max-w-[400px] aspect-square flex items-center justify-center">
+                        <img id="mainImage"
+                             class="rounded-2xl w-full h-full object-contain shadow-lg transition-all duration-500 image-fade"
+                             alt="Phone" />
+                    </div>
+                    <div class="flex gap-2 mt-6 overflow-x-auto w-full max-w-[400px]">
+                        <img 
+                            alt="Front" id="thumb1"
+                            class="thumb w-14 h-14 rounded-xl border-2 border-blue-600 object-cover cursor-pointer transition-all duration-300"/>
+                        <img 
+
+                            alt="Back" id="thumb2"
+                            class="thumb w-14 h-14 rounded-xl border-2 border-transparent object-cover cursor-pointer transition-all duration-300"/>
+                        <img 
+
+                            alt="Side" id="thumb3"
+                            class="thumb w-14 h-14 rounded-xl border-2 border-transparent object-cover cursor-pointer transition-all duration-300"/>
+
+                    </div>
+                </div>
+                <!-- Product Info -->
+                <div class="md:w-1/2 p-6 flex flex-col justify-center">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2" id="title"></h1>
+                    <div class="flex gap-2 items-center mb-2 flex-wrap">
+                        <span class="bg-blue-100 text-blue-700 font-medium px-3 py-1 rounded-full text-xs">Brand: <span id="brand"></span> </span>
+                        <span class="bg-green-100 text-green-700 font-semibold px-2 py-1 rounded-full text-xs" id="stock">In Stock</span>
+                    </div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl font-bold text-green-600" id="price">Rs.<span></span></span>
+
+                    </div>
+                    <p class="text-gray-600 text-base mb-6" id="description"></p>
+                    <!-- Color Options -->
+                    <div class="mb-3">
+                        <label class="block text-base font-medium mb-1 text-gray-800">Color</label>
+                        <div class="flex gap-4">
+
+
+                            <label class="flex items-center gap-1 cursor-pointer">
+                                <span class="inline-block w-5 h-5 rounded-full bg-blue-400 border" id="color_background"></span>
+                                <span class="text-xs text-gray-600 font-bold"  id="color_name"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Storage Selector -->
+                    <div class="flex gap-3 mb-4">
+                        <button class="storage-opt border-2 border-blue-600 text-blue-600 bg-blue-100 font-semibold rounded-lg px-4 py-2 text-sm transition-all duration-200 focus:outline-none" id="storage">128GB</button>
+                    </div>
+                    <!-- Quantity and Cart/Pay Buttons -->
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center border rounded-xl px-2 py-1 bg-gray-50 shadow-sm">
+                                <button id="decreaseQty" class="px-2 py-1 text-lg text-gray-500 hover:bg-gray-200 rounded-lg transition">-</button>
+                                <span id="quantity" class="text-lg font-semibold px-3" >1</span>
+                                <button id="increaseQty" class="px-2 py-1 text-lg text-gray-500 hover:bg-gray-200 rounded-lg transition">+</button>
+                            </div>
+                            <button class="flex-1 py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-semibold rounded-xl shadow hover:from-blue-700 hover:to-blue-700 transition text-base" id="add-to-cart-man">Add to Cart</button>
+                        </div>
+                        <button class="w-full py-3 bg-gradient-to-r from-orange-400 to-orange-600 text-white font-bold rounded-xl shadow hover:from-orange-500 hover:to-orange-700 transition text-base tracking-wide mt-1 hidden" id="payNow">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+
+            <!-- Similar Products Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Similar Products</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7" id="similer_product_main">
+                    <!-- Similar Product 1 -->
+                    <a href="">   <div class="border rounded-2xl p-5 shadow-md hover:shadow-xl bg-white transition group flex flex-col fade-in pop" id="similer_product">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80" alt="Smartphone Y Lite" class="w-full h-44 object-cover rounded-xl mb-4 group-hover:scale-105 transition">
+                            <h3 class="text-lg font-semibold mb-1">Smartphone Y Lite</h3>
+                            <p class="text-gray-500 mb-1">Brand: TechTrend</p>
+                            <p class="text-gray-500 mb-1">Storage: 64GB</p>
+                            <p class="text-gray-500 mb-1">Color: Black</p>
+                            <p class="text-lg font-bold text-green-600 mt-auto">$499.99</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Up Button -->
+        <button id="scrollUpBtn" aria-label="Scroll to top">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+        </button>
+
+        <!--footer section-->
+        <footer class="bg-gray-800 py-6">
+            <div class="max-w-screen-xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="text-center md:text-left">
+                        <a href="#" class="text-3xl font-bold text-orange-500 hover:text-orange-400 transition-colors duration-300">ShopLink</a>
+                        <p class="text-sm text-gray-400 mt-2">© 2025 ShopLink. All Rights Reserved.</p>
+                    </div>
+                    <nav class="flex flex-wrap justify-center gap-6 md:gap-8">
+                        <a href="#" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors duration-300">About</a>
+                        <a href="#" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors duration-300">Contact</a>
+                        <a href="#" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors duration-300">Privacy Policy</a>
+                        <a href="#" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors duration-300">Terms of Service</a>
+                    </nav>
+                    <div class="flex justify-center gap-4">
+                        <a href="#" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 4.41 3.58 8.06 8.25 8.89v-6.29H7.77v-2.6h2.52V9.7c0-2.49 1.49-3.86 3.77-3.86 1.09 0 2.23.19 2.23.19v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.6h-2.33v6.29c4.67-.83 8.25-4.48 8.25-8.89 0-5.5-4.46-9.96-9.96-9.96z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 4.99 3.66 9.13 8.44 9.88v-6.98H7.9v-2.9h2.58V9.4c0-2.55 1.52-3.95 3.85-3.95 1.11 0 2.27.2 2.27.2v2.5h-1.28c-1.26 0-1.65.79-1.65 1.6v2.05h2.8l-.45 2.9h-2.35v6.98c4.78-.75 8.44-4.89 8.44-9.88 0-5.5-4.46-9.96-9.96-9.96z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--footer section-->
+
+        <script>
+            // Navbar Dropdown Logic
+            document.addEventListener('DOMContentLoaded', () => {
+                //search model
+                // Search modal toggle functionality
+                const searchInput = document.getElementById('search-dropdown');
+                const mobileSearchInput = document.getElementById('mobile-search-input');
+                const searchModal = document.getElementById('searchModal');
+                const closeSearchModal = document.getElementById('closeSearchModal');
+
+                const showSearchModal = () => {
+                    searchModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        searchModal.classList.add('open');
+                        searchModal.querySelector('.modal-content').classList.add('scale-100', 'opacity-100');
+                    }, 10);
+                };
+
+                const hideSearchModal = () => {
+                    searchModal.classList.remove('open');
+                    searchModal.querySelector('.modal-content').classList.remove('scale-100', 'opacity-100');
+                    setTimeout(() => {
+                        searchModal.classList.add('hidden');
+                    }, 300);
+                };
+
+                searchInput.addEventListener('click', showSearchModal);
+                mobileSearchInput.addEventListener('click', showSearchModal);
+                closeSearchModal.addEventListener('click', hideSearchModal);
+                searchModal.addEventListener('click', (e) => {
+                    if (e.target === searchModal) {
+                        hideSearchModal();
+                    }
+                });
+                //search model
+
+
+                // Category Dropdown
+                const dropdownButton = document.getElementById('dropdown-button');
+                const dropdownMenu = document.getElementById('dropdown');
+                if (dropdownButton && dropdownMenu) {
+                    let dropdownTimeout;
+                    const showDropdown = () => {
+                        clearTimeout(dropdownTimeout);
+                        dropdownMenu.classList.remove('hidden');
+                        dropdownMenu.classList.add('block');
+                    };
+                    const hideDropdown = () => {
+                        dropdownTimeout = setTimeout(() => {
+                            dropdownMenu.classList.remove('block');
+                            dropdownMenu.classList.add('hidden');
+                        }, 200);
+                    };
+                    dropdownButton.addEventListener('mouseenter', showDropdown);
+                    dropdownButton.addEventListener('mouseleave', hideDropdown);
+                    dropdownMenu.addEventListener('mouseenter', showDropdown);
+                    dropdownMenu.addEventListener('mouseleave', hideDropdown);
+                    dropdownButton.addEventListener('click', () => {
+                        if (dropdownMenu.classList.contains('hidden')) {
+                            showDropdown();
+                        } else {
+                            hideDropdown();
+                        }
+                    });
+                }
+
+                // Mobile Category Dropdown
+                const mobileDropdownButton = document.getElementById('category-button-mobile');
+                const mobileDropdownMenu = document.getElementById('category-dropdown-mobile');
+                if (mobileDropdownButton && mobileDropdownMenu) {
+                    let mobileDropdownTimeout;
+                    const showMobileDropdown = () => {
+                        clearTimeout(mobileDropdownTimeout);
+                        mobileDropdownMenu.classList.remove('hidden');
+                        mobileDropdownMenu.classList.add('block');
+                    };
+                    const hideMobileDropdown = () => {
+                        mobileDropdownTimeout = setTimeout(() => {
+                            mobileDropdownMenu.classList.remove('block');
+                            mobileDropdownMenu.classList.add('hidden');
+                        }, 200);
+                    };
+                    mobileDropdownButton.addEventListener('mouseenter', showMobileDropdown);
+                    mobileDropdownButton.addEventListener('mouseleave', hideMobileDropdown);
+                    mobileDropdownButton.addEventListener('click', () => {
+                        if (mobileDropdownMenu.classList.contains('hidden')) {
+                            showMobileDropdown();
+                        } else {
+                            hideMobileDropdown();
+                        }
+                    });
+                    mobileDropdownMenu.addEventListener('mouseenter', showMobileDropdown);
+                    mobileDropdownMenu.addEventListener('mouseleave', hideMobileDropdown);
+                }
+
+                // Profile Dropdown
+                const profileButton = document.getElementById('dropdownAvatarNameButton');
+                const profileDropdown = document.getElementById('dropdownAvatarName');
+                if (profileButton && profileDropdown) {
+                    let profileDropdownTimeout;
+                    const showProfileDropdown = () => {
+                        clearTimeout(profileDropdownTimeout);
+                        profileDropdown.classList.remove('hidden');
+                        profileDropdown.classList.add('block');
+                    };
+                    const hideProfileDropdown = () => {
+                        profileDropdownTimeout = setTimeout(() => {
+                            profileDropdown.classList.remove('block');
+                            profileDropdown.classList.add('hidden');
+                        }, 200);
+                    };
+                    profileButton.addEventListener('mouseenter', showProfileDropdown);
+                    profileButton.addEventListener('mouseleave', hideProfileDropdown);
+                    profileDropdown.addEventListener('mouseenter', showProfileDropdown);
+                    profileDropdown.addEventListener('mouseleave', hideProfileDropdown);
+                    profileButton.addEventListener('click', () => {
+                        if (profileDropdown.classList.contains('hidden')) {
+                            showProfileDropdown();
+                        } else {
+                            hideProfileDropdown();
+                        }
+                    });
+                }
+
+                // Mobile Menu Toggle
+                const mobileMenuToggle = document.querySelector('[data-collapse-toggle="mobile-menu"]');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenuToggle && mobileMenu) {
+                    mobileMenuToggle.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+                }
+
+                // Cart panel toggle functionality
+                const cartButton = document.getElementById('cartButton');
+                const cartPanel = document.getElementById('drawer-right-example');
+                const cartBackdrop = document.getElementById('cartBackdrop');
+                const closeCartBtn = document.querySelector('[data-drawer-hide="drawer-right-example"]');
+                if (cartButton && cartPanel && cartBackdrop && closeCartBtn) {
+                    cartButton.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        cartPanel.classList.add('open');
+                        cartPanel.classList.remove('translate-x-full');
+                        cartBackdrop.classList.remove('hidden');
+                        cartBackdrop.classList.add('opacity-100');
+                    });
+                    closeCartBtn.addEventListener('click', () => {
+                        cartPanel.classList.remove('open');
+                        cartPanel.classList.add('translate-x-full');
+                        cartBackdrop.classList.remove('opacity-100');
+                        cartBackdrop.classList.add('hidden');
+                    });
+                    cartBackdrop.addEventListener('click', () => {
+                        cartPanel.classList.remove('open');
+                        cartPanel.classList.add('translate-x-full');
+                        cartBackdrop.classList.remove('opacity-100');
+                        cartBackdrop.classList.add('hidden');
+                    });
+                    const viewCartBtn = cartPanel.querySelector('.cart-button[href="#"]:not(.bg-orange-600)');
+                    if (viewCartBtn) {
+                        viewCartBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            cartPanel.classList.remove('open');
+                            cartPanel.classList.add('translate-x-full');
+                            cartBackdrop.classList.remove('opacity-100');
+                            cartBackdrop.classList.add('hidden');
+                        });
+                    }
+                }
+
+
+
+
+
+                // Sign In/Up Overlay Logic
+                const signInOverlay = document.getElementById('signInOverlay');
+                const signUpOverlay = document.getElementById('signUpOverlay');
+                const signInModal = signInOverlay.querySelector('div');
+                const signUpModal = signUpOverlay.querySelector('div');
+                document.getElementById('signin').addEventListener('click', (event) => {
+                    event.preventDefault();
+                    signInOverlay.classList.remove('hidden');
+                    setTimeout(() => {
+                        signInOverlay.classList.add('opacity-100');
+                        signInModal.classList.remove('scale-95', 'opacity-0');
+                        signInModal.classList.add('scale-100', 'opacity-100');
+                    }, 10);
+                });
+                document.getElementById('closeBtn').addEventListener('click', () => {
+                    signInOverlay.classList.remove('opacity-100');
+                    signInModal.classList.remove('scale-100', 'opacity-100');
+                    signInModal.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        signInOverlay.classList.add('hidden');
+                    }, 300);
+                });
+                document.getElementById('signUp').addEventListener('click', (event) => {
+                    event.preventDefault();
+                    signUpOverlay.classList.remove('hidden');
+                    setTimeout(() => {
+                        signUpOverlay.classList.add('opacity-100');
+                        signUpModal.classList.remove('scale-95', 'opacity-0');
+                        signUpModal.classList.add('scale-100', 'opacity-100');
+                    }, 10);
+                });
+                document.getElementById('signUpCloseBtn').addEventListener('click', () => {
+                    signUpOverlay.classList.remove('opacity-100');
+                    signUpModal.classList.remove('scale-100', 'opacity-100');
+                    signUpModal.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        signUpOverlay.classList.add('hidden');
+                    }, 300);
+                });
+                const signInMobileBtn = document.getElementById('signin-mobile');
+                const signUpMobileBtn = document.getElementById('signUp-mobile');
+                if (signInMobileBtn) {
+                    signInMobileBtn.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                        signInOverlay.classList.remove('hidden');
+                        setTimeout(() => {
+                            signInOverlay.classList.add('opacity-100');
+                            signInModal.classList.remove('scale-95', 'opacity-0');
+                            signInModal.classList.add('scale-100', 'opacity-100');
+                        }, 10);
+                    });
+                }
+                if (signUpMobileBtn) {
+                    signUpMobileBtn.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                        signUpOverlay.classList.remove('hidden');
+                        setTimeout(() => {
+                            signUpOverlay.classList.add('opacity-100');
+                            signUpModal.classList.remove('scale-95', 'opacity-0');
+                            signUpModal.classList.add('scale-100', 'opacity-100');
+                        }, 10);
+                    });
+                }
+                signInOverlay.addEventListener('click', (e) => {
+                    if (e.target === signInOverlay) {
+                        signInOverlay.classList.remove('opacity-100');
+                        signInModal.classList.remove('scale-100', 'opacity-100');
+                        signInModal.classList.add('scale-95', 'opacity-0');
+                        setTimeout(() => {
+                            signInOverlay.classList.add('hidden');
+                        }, 300);
+                    }
+                });
+                signUpOverlay.addEventListener('click', (e) => {
+                    if (e.target === signUpOverlay) {
+                        signUpOverlay.classList.remove('opacity-100');
+                        signUpModal.classList.remove('scale-100', 'opacity-100');
+                        signUpModal.classList.add('scale-95', 'opacity-0');
+                        setTimeout(() => {
+                            signUpOverlay.classList.add('hidden');
+                        }, 300);
+                    }
+                });
+            });
+
+//User profile drop down section
+            // Existing dropdown and overlay logic
+            const dropdownButton = document.getElementById('dropdown-button');
+            const dropdownMenu = document.getElementById('dropdown');
+
+            if (dropdownButton && dropdownMenu) {
+                let dropdownTimeout;
+                const showDropdown = () => {
+                    clearTimeout(dropdownTimeout);
+                    dropdownMenu.classList.remove('hidden');
+                    dropdownMenu.classList.add('show');
+                };
+                const hideDropdown = () => {
+                    dropdownTimeout = setTimeout(() => {
+                        dropdownMenu.classList.remove('show');
+                        dropdownMenu.classList.add('hidden');
+                    }, 200);
+                };
+                dropdownButton.addEventListener('mouseenter', showDropdown);
+                dropdownButton.addEventListener('mouseleave', hideDropdown);
+                dropdownMenu.addEventListener('mouseenter', showDropdown);
+                dropdownMenu.addEventListener('mouseleave', hideDropdown);
+            }
+
+            const mobileDropdownButton = document.getElementById('category-button-mobile');
+            const mobileDropdownMenu = document.getElementById('category-dropdown-mobile');
+
+            if (mobileDropdownButton && mobileDropdownMenu) {
+                let mobileDropdownTimeout;
+                const showMobileDropdown = () => {
+                    clearTimeout(mobileDropdownTimeout);
+                    mobileDropdownMenu.classList.remove('hidden');
+                    mobileDropdownMenu.classList.add('show');
+                };
+                const hideMobileDropdown = () => {
+                    mobileDropdownTimeout = setTimeout(() => {
+                        mobileDropdownMenu.classList.remove('show');
+                        mobileDropdownMenu.classList.add('hidden');
+                    }, 200);
+                };
+                mobileDropdownButton.addEventListener('mouseenter', showMobileDropdown);
+                mobileDropdownButton.addEventListener('mouseleave', hideMobileDropdown);
+                mobileDropdownButton.addEventListener('click', () => {
+                    if (mobileDropdownMenu.classList.contains('hidden')) {
+                        showMobileDropdown();
+                    } else {
+                        hideMobileDropdown();
+                    }
+                });
+                mobileDropdownMenu.addEventListener('mouseenter', showMobileDropdown);
+                mobileDropdownMenu.addEventListener('mouseleave', hideMobileDropdown);
+            }
+
+            const profileButton = document.getElementById('dropdownAvatarNameButton');
+            const profileDropdown = document.getElementById('dropdownAvatarName');
+
+            if (profileButton && profileDropdown) {
+                let profileDropdownTimeout;
+                const showProfileDropdown = () => {
+                    clearTimeout(profileDropdownTimeout);
+                    profileDropdown.classList.remove('hidden');
+                    profileDropdown.classList.add('show');
+                };
+                const hideProfileDropdown = () => {
+                    profileDropdownTimeout = setTimeout(() => {
+                        profileDropdown.classList.remove('show');
+                        profileDropdown.classList.add('hidden');
+                    }, 200);
+                };
+                profileButton.addEventListener('mouseenter', showProfileDropdown);
+                profileButton.addEventListener('mouseleave', hideProfileDropdown);
+                profileDropdown.addEventListener('mouseenter', showProfileDropdown);
+                profileDropdown.addEventListener('mouseleave', hideProfileDropdown);
+            }
+//User profile drop down section
+
+            // User Authentication State
+            window.addEventListener("DOMContentLoaded", async () => {
+                const response = await fetch("CheckSession");
+                const data = await response.json();
+
+                const signInBtn = document.getElementById("signin");
+                const signUpBtn = document.getElementById("signUp");
+                const profileDropdown = document.getElementById("dropdownAvatarNameButton");
+                const signInBtnMobile = document.getElementById("signin-mobile");
+                const signUpBtnMobile = document.getElementById("signUp-mobile");
+                const mobileAuthButtonsDiv = document.getElementById("mobile-auth-buttons");
+                const become_to_seller = document.getElementById("become-to-seller");
+                const sellerDashboard = document.getElementById("seller-dashboard");
+                const name = document.getElementById("name");
+                const userType = document.getElementById("userType");
+
+                if (data.loggedIn) {
+                    sessionStorage.setItem("isLoggedIn", "true");
+                    sessionStorage.setItem("firstName", data.firstName);
+                    sessionStorage.setItem("lastName", data.lastName);
+                    sessionStorage.setItem("userStatus", data.userStatus);
+                    sessionStorage.setItem("userType", data.userType);
+
+                    if (signInBtn)
+                        signInBtn.classList.add("hidden");
+                    if (signUpBtn)
+                        signUpBtn.classList.add("hidden");
+                    if (mobileAuthButtonsDiv)
+                        mobileAuthButtonsDiv.classList.add("hidden");
+                    if (profileDropdown)
+                        profileDropdown.classList.remove("hidden");
+
+
+
+                    if (name) {
+                        name.innerHTML = `${data.firstName} ${data.lastName}`;
+                    }
+                    if (userType) {
+                        userType.innerHTML = `<div class="font-medium">${data.userType}</div>`;
+                    }
+                } else {
+                    sessionStorage.clear();
+                    if (signInBtn)
+                        signInBtn.classList.remove("hidden");
+                    if (signUpBtn)
+                        signUpBtn.classList.remove("hidden");
+                    if (mobileAuthButtonsDiv)
+                        mobileAuthButtonsDiv.classList.remove("hidden");
+                    if (profileDropdown)
+                        profileDropdown.classList.add("hidden");
+                    if (become_to_seller)
+                        become_to_seller.classList.add("hidden");
+                    if (sellerDashboard)
+                        sellerDashboard.classList.add("hidden");
+                    if (name)
+                        name.innerHTML = "";
+                    if (userType)
+                        userType.innerHTML = "";
+                }
+            });
+
+            // Thumbnail click to change main image WITH animation
+            document.querySelectorAll('.thumb').forEach(thumb => {
+                thumb.addEventListener('click', function () {
+                    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('border-blue-600'));
+                    this.classList.add('border-blue-600');
+                    const mainImg = document.getElementById('mainImage');
+                    mainImg.classList.remove('image-fade');
+                    void mainImg.offsetWidth; // force reflow for animation
+                    mainImg.src = this.dataset.img;
+                    mainImg.classList.add('image-fade');
+                });
+            });
+
+            // Storage selection
+            document.querySelectorAll('.storage-opt').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.storage-opt').forEach(b => {
+                        b.classList.remove('border-blue-600', 'text-blue-600', 'bg-blue-100', 'font-semibold');
+                        b.classList.add('border-gray-300', 'text-gray-700', 'bg-white', 'font-medium');
+                    });
+                    this.classList.remove('border-gray-300', 'text-gray-700', 'bg-white', 'font-medium');
+                    this.classList.add('border-blue-600', 'text-blue-600', 'bg-blue-100', 'font-semibold');
+                });
+            });
+
+            // Quantity Selector
+            let qty = 1;
+            document.getElementById('decreaseQty').onclick = () => {
+                if (qty > 1)
+                    qty--;
+                document.getElementById('quantity').textContent = qty;
+            };
+            document.getElementById('increaseQty').onclick = () => {
+                qty++;
+                document.getElementById('quantity').textContent = qty;
+            };
+
+            // Review Section Expand/Collapse
+            const reviewBtn = document.getElementById('toggleReviewSection');
+            const reviewSection = document.getElementById('reviewSection');
+            const reviewArrow = document.getElementById('reviewArrow');
+            reviewBtn.onclick = () => {
+                reviewSection.classList.toggle('hidden');
+                reviewArrow.classList.toggle('rotate-180');
+            };
+
+            // Star Rating Logic
+            let ratingValue = 5;
+            const stars = document.querySelectorAll('#starRating .star');
+            const reviewRatingInput = document.getElementById('reviewRating');
+            let starLocked = false;
+            function updateStars(value) {
+                stars.forEach(star => {
+                    star.classList.remove('selected');
+                    if (parseInt(star.dataset.value) <= value) {
+                        star.classList.add('selected');
+                    }
+                });
+            }
+            stars.forEach(star => {
+                star.addEventListener('mouseover', function () {
+                    if (starLocked)
+                        return;
+                    updateStars(this.dataset.value);
+                    stars.forEach(s => s.classList.remove('hovered'));
+                    for (let i = 0; i < parseInt(this.dataset.value); i++) {
+                        stars[i].classList.add('hovered');
+                    }
+                });
+                star.addEventListener('mouseout', function () {
+                    if (starLocked)
+                        return;
+                    updateStars(ratingValue);
+                    stars.forEach(s => s.classList.remove('hovered'));
+                });
+                star.addEventListener('click', function () {
+                    ratingValue = parseInt(this.dataset.value);
+                    starLocked = true;
+                    updateStars(ratingValue);
+                    stars.forEach(s => s.classList.remove('hovered'));
+                    reviewRatingInput.value = ratingValue;
+                    setTimeout(() => {
+                        starLocked = false;
+                    }, 250);
+                });
+            });
+            updateStars(ratingValue);
+
+            // Add Review Functionality
+            document.getElementById('addReviewForm').onsubmit = function (e) {
+                e.preventDefault();
+                const name = document.getElementById('reviewerName').value.trim() || 'Anonymous';
+                const rating = reviewRatingInput.value;
+                const text = document.getElementById('reviewText').value.trim();
+                if (!text)
+                    return;
+                let starsHtml = "";
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<span class="text-yellow-400 font-bold text-base">${i <= rating ? "★" : "☆"}</span>`;
+                }
+                const now = new Date();
+                const dateStr = now.toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'});
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'bg-gray-50 rounded-xl px-4 py-3 flex flex-col gap-1 shadow-sm';
+                reviewDiv.innerHTML = `<div class="flex gap-2 items-center">
+                <span class="font-semibold text-gray-800">${name}</span>
+                ${starsHtml}
+                <span class="text-xs text-gray-400">${dateStr}</span>
+              </div>
+              <p class="text-gray-700 text-sm">${text}</p>`;
+                document.getElementById('reviewsList').prepend(reviewDiv);
+                this.reset();
+                ratingValue = 5;
+                updateStars(ratingValue);
+                reviewRatingInput.value = 5;
+            };
+
+            function signUp(event) {
+                event.preventDefault();
+                console.log('Sign Up button clicked, form submission prevented.');
+            }
+
+            // Cart panel toggle functionality
+            const cartButton = document.getElementById('cartButton');
+            const cartPanel = document.getElementById('drawer-right-example');
+            const cartBackdrop = document.getElementById('cartBackdrop');
+            const closeCartBtn = document.querySelector('[data-drawer-hide="drawer-right-example"]');
+
+            if (cartButton && cartPanel && cartBackdrop && closeCartBtn) {
+                cartButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    cartPanel.classList.add('open');
+                    cartPanel.classList.remove('translate-x-full');
+                    cartBackdrop.classList.remove('hidden');
+                    cartBackdrop.classList.add('open');
+                });
+
+                closeCartBtn.addEventListener('click', () => {
+                    cartPanel.classList.remove('open');
+                    cartPanel.classList.add('translate-x-full');
+                    cartBackdrop.classList.remove('open');
+                    cartBackdrop.classList.add('hidden');
+                });
+
+                cartBackdrop.addEventListener('click', () => {
+                    cartPanel.classList.remove('open');
+                    cartPanel.classList.add('translate-x-full');
+                    cartBackdrop.classList.remove('open');
+                    cartBackdrop.classList.add('hidden');
+                });
+
+                const viewCartBtn = cartPanel.querySelector('.cart-button[href="cart.html"]:not(.bg-orange-600)');
+                if (viewCartBtn) {
+                    viewCartBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        cartPanel.classList.remove('open');
+                        cartPanel.classList.add('translate-x-full');
+                        cartBackdrop.classList.remove('open');
+                        cartBackdrop.classList.add('hidden');
+                    });
+                }
+            }
+
+            // Sample cart data
+//                let cart = {
+//                    'camera-drone': {name: 'Camera Drone', price: 199.99, quantity: 1},
+//                    'jbl-flip-7': {name: 'JBL Flip 7', price: 129.99, quantity: 1}
+//                };
+
+            window.updateQuantity = function (itemId, change) {
+                if (cart[itemId]) {
+                    cart[itemId].quantity = Math.max(1, cart[itemId].quantity + change);
+                    document.getElementById(`quantity-${itemId}`).textContent = cart[itemId].quantity;
+                    updateCartTotal();
+                }
+            };
+
+            window.removeItem = function (itemId) {
+                //console.log("ok");
+            };
+
+            function updateCartTotal() {
+                let total = 0;
+                for (let itemId in cart) {
+                    total += cart[itemId].price * cart[itemId].quantity;
+                }
+                document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+                document.querySelector('#cartButton span').textContent = Object.keys(cart).length;
+            }
+
+            // Search modal toggle functionality
+            const searchInput = document.getElementById('search-dropdown');
+            const mobileSearchInput = document.getElementById('mobile-search-input');
+            const searchModal = document.getElementById('searchModal');
+            const closeSearchModal = document.getElementById('closeSearchModal');
+
+            const showSearchModal = () => {
+                searchModal.classList.remove('hidden');
+                setTimeout(() => {
+                    searchModal.classList.add('open');
+                    searchModal.querySelector('.modal-content').classList.add('scale-100', 'opacity-100');
+                }, 10);
+            };
+
+            const hideSearchModal = () => {
+                searchModal.classList.remove('open');
+                searchModal.querySelector('.modal-content').classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    searchModal.classList.add('hidden');
+                }, 300);
+            };
+
+            searchInput.addEventListener('click', showSearchModal);
+            mobileSearchInput.addEventListener('click', showSearchModal);
+            closeSearchModal.addEventListener('click', hideSearchModal);
+            searchModal.addEventListener('click', (e) => {
+                if (e.target === searchModal) {
+                    hideSearchModal();
+                }
+            });
+
+            // Scroll Up Button Functionality
+            const scrollUpBtn = document.getElementById('scrollUpBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollUpBtn.classList.add('visible');
+                } else {
+                    scrollUpBtn.classList.remove('visible');
+                }
+            });
+
+            scrollUpBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        </script>
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+                integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+        <script src="js/script.js"></script>
+        <script src="js/signUp.js"></script>
+        <script src="js/signin.js"></script>
+        <script src="js/signout.js"></script>
+        <script src="js/index.js"></script>
+        <script src="js/search2.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+                integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
+        crossorigin="anonymous"></script>
+        <script src="js/singleproduct.js"></script>
+        <script src="js/sidecartload.js"></script>
+    </body>
+</html>

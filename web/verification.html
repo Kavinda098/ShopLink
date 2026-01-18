@@ -1,0 +1,42 @@
+<html>
+    <head>
+         <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="https://cdn.tailwindcss.com"></script>
+  <title>ShopLink|Verification</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="resources\Screenshot_2025-07-13_200158-removebg-preview.png">
+
+    </head>
+
+    <body>
+        
+    <div id="signInOverlay" class="fixed inset-0 bg-black/30  flex items-center justify-center z-50 ">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md w-full max-w-sm">
+        <h2 class="text-xl text-center font-semibold mb-4 text-gray-800 dark:text-black">Verification</h2>
+        
+          <div class="mb-4">
+              <p class="text-danger" id="errorMessage"></p>
+            <label for="email" class="block text-sm font-medium text-black-700 font-bold">Verification Code</label>
+            <input type="text" id="verificationCode" 
+              class="mt-1 w-full px-3 py-2 border border-orange-300 rounded-md   dark:text-black focus:ring-orange-800 focus:border-orange-800">
+          </div>
+          <div class="flex justify-between">
+            <button type="submit" onclick="verification();"
+              class="px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+              Verification
+            </button>
+              <button type="button" id="closeBtn" 
+              class="text-orange-700 font-medium px-4 py-2 rounded hover:bg-orange-100">
+              Cancel
+            </button>
+          </div>
+       
+      </div>
+    </div>
+           <script src="js/verify-account.js"></script>
+    </body>
+</html>

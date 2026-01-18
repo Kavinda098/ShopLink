@@ -1,0 +1,146 @@
+selector {
+    filter: blur(5px); /* Adjust the px value to control the blur strength */
+}
+.hide-by-default {
+    display: none;
+}
+
+.tab-button {
+    transition: all 0.3s ease-in-out;
+}
+.tab-button:hover {
+    transform: translateX(5px);
+    background-color: #f97316;
+    color: white;
+}
+.tab-pane {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.tab-pane:not(.hidden) {
+    opacity: 1;
+    transform: translateX(0);
+}
+.tab-pane.hidden {
+    opacity: 0;
+    transform: translateX(10px);
+}
+input, button {
+    transition: all 0.3s ease-in-out;
+}
+input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+button:hover:not(.bg-red-600) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.sidebar {
+    transition: max-height 0.3s ease-in-out;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+@media (max-width: 640px) {
+    .sidebar {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        border: 2px solid #e5e7eb;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .sidebar.open {
+        max-height: 500px;
+    }
+}
+@media (min-width: 640px) {
+    .sidebar {
+        width: 20rem; /* Adjusted to a reasonable width */
+    }
+}
+.tab-button i {
+    margin-right: 8px;
+}
+.profile-img {
+    border: 2px solid #f97316;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/*............................................Index.html..........................................................*/
+.product-card {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,0.07);
+    transition: transform .2s, box-shadow .2s;
+    overflow: hidden;
+    position: relative;
+    min-width: 230px;
+}
+.product-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 24px 0 rgba(255,105,0,.12);
+}
+.product-card .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,115,35,0.05);
+    opacity: 0;
+    transition: opacity .25s;
+    pointer-events: none;
+}
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+.card-actions {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
+.product-card:hover .card-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+.badge {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    background: linear-gradient(90deg, #ff6a00, #ffbb00);
+    color: #fff;
+    padding: .2rem .6rem;
+    font-size: .75rem;
+    font-weight: 600;
+    border-radius: .75rem;
+    z-index: 2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.brand-badge {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    background: #fff;
+    color: #d97706;
+    border: 1px solid #fdba74;
+    padding: .18rem .7rem;
+    font-size: .7rem;
+    font-weight: 500;
+    border-radius: 1rem;
+    z-index: 2;
+}
+.swiper {
+    padding-bottom: 2.5rem;
+}
+@media (max-width: 640px) {
+    .product-card {
+        min-width: 170px;
+    }
+    .swiper {
+        padding-bottom: 2.2rem;
+    }
+}
+/*............................................Index.html..........................................................*/

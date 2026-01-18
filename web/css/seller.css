@@ -1,0 +1,17 @@
+  /* Custom animations for hover effects */
+        .input-hover {
+            transition: all 0.3s ease;
+        }
+        .input-hover:hover, .input-hover:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-color: orange;
+        }
+        .button-hover {
+            transition: all 0.3s ease;
+        }
+        .button-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #2563eb;
+        }

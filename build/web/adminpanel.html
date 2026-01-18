@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Panel - E-commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white fixed h-full shadow-lg">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold">Admin Panel</h1>
+            </div>
+            <nav class="mt-6">
+                <ul>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#dashboard" class="flex items-center space-x-3" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#products" class="flex items-center space-x-3" onclick="showSection('products')">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#categories" class="flex items-center space-x-3" onclick="showSection('categories')">
+                            <i class="fas fa-list"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#brands" class="flex items-center space-x-3" onclick="showSection('brands')">
+                            <i class="fas fa-tag"></i>
+                            <span>Brands</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#orders" class="flex items-center space-x-3" onclick="showSection('orders')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#users" class="flex items-center space-x-3" onclick="showSection('users')">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#sellers" class="flex items-center space-x-3" onclick="showSection('sellers')">
+                            <i class="fas fa-store"></i>
+                            <span>Sellers</span>
+                        </a>
+                    </li>
+                    <li class="px-6 py-3 hover:bg-orange-500 transition-colors">
+                        <a href="#settings" class="flex items-center space-x-3" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-8 overflow-y-auto">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-semibold">Super Admin Dashboard</h2>
+                <div class="flex items-center space-x-4">
+                    <input type="text" placeholder="Search..." class="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    <div class="relative">
+                        <i class="fas fa-user-circle text-2xl cursor-pointer"></i>
+                        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden">
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-orange-500 hover:text-white">Profile</a>
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-orange-500 hover:text-white">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h3 class="text-lg font-semibold">Total Sales</h3>
+                        <p class="text-2xl font-bold">$12,345</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h3 class="text-lg font-semibold">Total Orders</h3>
+                        <p class="text-2xl font-bold">567</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h3 class="text-lg font-semibold">Total Users</h3>
+                        <p class="text-2xl font-bold">1,234</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold mb-4">Sales Overview</h3>
+                    <canvas id="salesChart" class="w-full"></canvas>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-semibold">Products</h3>
+                    <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600" onclick="openProductModal()">Add Product</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">ID</th>
+                                <th class="p-3 text-left">Name</th>
+                                <th class="p-3 text-left">Price</th>
+                                <th class="p-3 text-left">Stock</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTable">
+                            <!-- Products will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-semibold">Categories</h3>
+                    <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600" onclick="openCategoryModal()">Add Category</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">ID</th>
+                                <th class="p-3 text-left">Name</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTable">
+                            <!-- Categories will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Brands Section -->
+            <section id="brands" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-semibold">Brands</h3>
+                    <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600" onclick="openBrandModal()">Add Brand</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">ID</th>
+                                <th class="p-3 text-left">Name</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="brandTable">
+                            <!-- Brands will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="space-y-6 hidden">
+                <h3 class="text-2xl font-semibold">Orders</h3>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">Order ID</th>
+                                <th class="p-3 text-left">Customer</th>
+                                <th class="p-3 text-left">Total</th>
+                                <th class="p-3 text-left">Status</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable">
+                            <!-- Orders will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="space-y-6 hidden">
+                <h3 class="text-2xl font-semibold">Users</h3>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">ID</th>
+                                <th class="p-3 text-left">Name</th>
+                                <th class="p-3 text-left">Email</th>
+                                <th class="p-3 text-left">Role</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable">
+                            <!-- Users will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sellers Section -->
+            <section id="sellers" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-semibold">Sellers</h3>
+                    <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600" onclick="openSellerModal()">Add Seller</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-3 text-left">ID</th>
+                                <th class="p-3 text-left">Name</th>
+                                <th class="p-3 text-left">Email</th>
+                                <th class="p-3 text-left">Status</th>
+                                <th class="p-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sellerTable">
+                            <!-- Sellers will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="space-y-6 hidden">
+                <h3 class="text-2xl font-semibold">Settings</h3>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-semibold mb-4">General Settings</h4>
+                    <form id="settingsForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Store Name</label>
+                            <input type="text" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" value="My E-commerce Store">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Currency</label>
+                            <select class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option>USD</option>
+                                <option>EUR</option>
+                                <option>GBP</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Save Settings</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Product Modal -->
+            <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white p-6 rounded-lg w-full max-w-md">
+                    <h3 class="text-xl font-semibold mb-4">Add Product</h3>
+                    <form id="productForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Product Name</label>
+                            <input type="text" id="productName" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Price</label>
+                            <input type="number" id="productPrice" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Stock</label>
+                            <input type="number" id="productStock" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400" onclick="closeProductModal()">Cancel</button>
+                            <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Category Modal -->
+            <div id="categoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white p-6 rounded-lg w-full max-w-md">
+                    <h3 class="text-xl font-semibold mb-4">Add Category</h3>
+                    <form id="categoryForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Category Name</label>
+                            <input type="text" id="categoryName" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400" onclick="closeCategoryModal()">Cancel</button>
+                            <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Brand Modal -->
+            <div id="brandModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white p-6 rounded-lg w-full max-w-md">
+                    <h3 class="text-xl font-semibold mb-4">Add Brand</h3>
+                    <form id="brandForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Brand Name</label>
+                            <input type="text" id="brandName" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400" onclick="closeBrandModal()">Cancel</button>
+                            <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Seller Modal -->
+            <div id="sellerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-white p-6 rounded-lg w-full max-w-md">
+                    <h3 class="text-xl font-semibold mb-4">Add Seller</h3>
+                    <form id="sellerForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Seller Name</label>
+                            <input type="text" id="sellerName" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium">Email</label>
+                            <input type="email" id="sellerEmail" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400" onclick="closeSellerModal()">Cancel</button>
+                            <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sample data
+        let products = [
+            { id: 1, name: "Product 1", price: 29.99, stock: 100 },
+            { id: 2, name: "Product 2", price: 49.99, stock: 50 }
+        ];
+        let categories = [
+            { id: 1, name: "Electronics" },
+            { id: 2, name: "Clothing" }
+        ];
+        let brands = [
+            { id: 1, name: "Brand A" },
+            { id: 2, name: "Brand B" }
+        ];
+        let orders = [
+            { id: 1, customer: "John Doe", total: 99.98, status: "Pending" },
+            { id: 2, customer: "Jane Smith", total: 149.97, status: "Shipped" }
+        ];
+        let users = [
+            { id: 1, name: "John Doe", email: "john@example.com", role: "Customer" },
+            { id: 2, name: "Jane Smith", email: "jane@example.com", role: "Admin" }
+        ];
+        let sellers = [
+            { id: 1, name: "Seller 1", email: "seller1@example.com", status: "Active" },
+            { id: 2, name: "Seller 2", email: "seller2@example.com", status: "Inactive" }
+        ];
+
+        // Show section
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        // Toggle user menu
+        document.querySelector('.fa-user-circle').addEventListener('click', () => {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        });
+
+        // Populate tables
+        function populateProducts() {
+            const table = document.getElementById('productTable');
+            table.innerHTML = '';
+            products.forEach(product => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${product.id}</td>
+                        <td class="p-3">${product.name}</td>
+                        <td class="p-3">$${product.price}</td>
+                        <td class="p-3">${product.stock}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="editProduct(${product.id})">Edit</button>
+                            <button class="text-red-500 hover:text-orange-500" onclick="deleteProduct(${product.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function populateCategories() {
+            const table = document.getElementById('categoryTable');
+            table.innerHTML = '';
+            categories.forEach(category => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${category.id}</td>
+                        <td class="p-3">${category.name}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="editCategory(${category.id})">Edit</button>
+                            <button class="text-red-500 hover:text-orange-500" onclick="deleteCategory(${category.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function populateBrands() {
+            const table = document.getElementById('brandTable');
+            table.innerHTML = '';
+            brands.forEach(brand => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${brand.id}</td>
+                        <td class="p-3">${brand.name}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="editBrand(${brand.id})">Edit</button>
+                            <button class="text-red-500 hover:text-orange-500" onclick="deleteBrand(${brand.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function populateOrders() {
+            const table = document.getElementById('orderTable');
+            table.innerHTML = '';
+            orders.forEach(order => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${order.id}</td>
+                        <td class="p-3">${order.customer}</td>
+                        <td class="p-3">$${order.total}</td>
+                        <td class="p-3">${order.status}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="viewOrder(${order.id})">View</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function populateUsers() {
+            const table = document.getElementById('userTable');
+            table.innerHTML = '';
+            users.forEach(user => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${user.id}</td>
+                        <td class="p-3">${user.name}</td>
+                        <td class="p-3">${user.email}</td>
+                        <td class="p-3">${user.role}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="editUser(${user.id})">Edit</button>
+                            <button class="text-red-500 hover:text-orange-500" onclick="deleteUser(${user.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function populateSellers() {
+            const table = document.getElementById('sellerTable');
+            table.innerHTML = '';
+            sellers.forEach(seller => {
+                table.innerHTML += `
+                    <tr>
+                        <td class="p-3">${seller.id}</td>
+                        <td class="p-3">${seller.name}</td>
+                        <td class="p-3">${seller.email}</td>
+                        <td class="p-3">${seller.status}</td>
+                        <td class="p-3">
+                            <button class="text-blue-500 hover:text-orange-500" onclick="toggleSellerStatus(${seller.id})">${seller.status === 'Active' ? 'Deactivate' : 'Activate'}</button>
+                            <button class="text-red-500 hover:text-orange-500" onclick="deleteSeller(${seller.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Modals
+        function openProductModal() {
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productForm').reset();
+        }
+
+        function openCategoryModal() {
+            document.getElementById('categoryModal').classList.remove('hidden');
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').classList.add('hidden');
+            document.getElementById('categoryForm').reset();
+        }
+
+        function openBrandModal() {
+            document.getElementById('brandModal').classList.remove('hidden');
+        }
+
+        function closeBrandModal() {
+            document.getElementById('brandModal').classList.add('hidden');
+            document.getElementById('brandForm').reset();
+        }
+
+        function openSellerModal() {
+            document.getElementById('sellerModal').classList.remove('hidden');
+        }
+
+        function closeSellerModal() {
+            document.getElementById('sellerModal').classList.add('hidden');
+            document.getElementById('sellerForm').reset();
+        }
+
+        // Add product
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+            products.push({ id: products.length + 1, name, price, stock });
+            populateProducts();
+            closeProductModal();
+        });
+
+        // Add category
+        document.getElementById('categoryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('categoryName').value;
+            categories.push({ id: categories.length + 1, name });
+            populateCategories();
+            closeCategoryModal();
+        });
+
+        // Add brand
+        document.getElementById('brandForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('brandName').value;
+            brands.push({ id: brands.length + 1, name });
+            populateBrands();
+            closeBrandModal();
+        });
+
+        // Add seller
+        document.getElementById('sellerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sellerName').value;
+            const email = document.getElementById('sellerEmail').value;
+            sellers.push({ id: sellers.length + 1, name, email, status: 'Active' });
+            populateSellers();
+            closeSellerModal();
+        });
+
+        // Delete product
+        function deleteProduct(id) {
+            products = products.filter(product => product.id !== id);
+            populateProducts();
+        }
+
+        // Delete category
+        function deleteCategory(id) {
+            categories = categories.filter(category => category.id !== id);
+            populateCategories();
+        }
+
+        // Delete brand
+        function deleteBrand(id) {
+            brands = brands.filter(brand => brand.id !== id);
+            populateBrands();
+        }
+
+        // Delete seller
+        function deleteSeller(id) {
+            sellers = sellers.filter(seller => seller.id !== id);
+            populateSellers();
+        }
+
+        // Toggle seller status
+        function toggleSellerStatus(id) {
+            sellers = sellers.map(seller => {
+                if (seller.id === id) {
+                    return { ...seller, status: seller.status === 'Active' ? 'Inactive' : 'Active' };
+                }
+                return seller;
+            });
+            populateSellers();
+        }
+
+        // Edit product (placeholder)
+        function editProduct(id) {
+            alert(`Edit product ${id}`);
+        }
+
+        // Edit category (placeholder)
+        function editCategory(id) {
+            alert(`Edit category ${id}`);
+        }
+
+        // Edit brand (placeholder)
+        function editBrand(id) {
+            alert(`Edit brand ${id}`);
+        }
+
+        // View order (placeholder)
+        function viewOrder(id) {
+            alert(`View order ${id}`);
+        }
+
+        // Edit user (placeholder)
+        function editUser(id) {
+            alert(`Edit user ${id}`);
+        }
+
+        // Delete user
+        function deleteUser(id) {
+            users = users.filter(user => user.id !== id);
+            populateUsers();
+        }
+
+        // Save settings (placeholder)
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Settings saved!');
+        });
+
+        // Chart.js for sales overview
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Sales',
+                    data: [1200, 1900, 3000, 5000, 2300, 3500],
+                    borderColor: '#f97316',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Initialize
+        populateProducts();
+        populateCategories();
+        populateBrands();
+        populateOrders();
+        populateUsers();
+        populateSellers();
+        showSection('dashboard');
+    </script>
+</body>
+</html>

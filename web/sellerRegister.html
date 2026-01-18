@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Registration Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/seller.css"/>
+    
+</head>
+<body class="min-h-screen bg-gray-100 flex">
+    <!-- Left Side: Full Height Image -->
+    <div class="hidden lg:block lg:w-1/2 relative">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+             alt="Shop Background" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+            <h1 class="text-4xl text-white font-bold">Join Our Marketplace</h1>
+        </div>
+    </div>
+
+    <!-- Right Side: Registration Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-6">
+        <div class="w-full max-w-md bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Seller Registration</h2>
+            
+                <!-- Business Name -->
+                <div class="mb-4">
+                    <label for="businessName" class="block text-sm font-medium text-gray-700">Business/Shop Name</label>
+                    <input type="text" id="businessName" 
+                           class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-300" 
+                           placeholder="Enter your business name" required>
+                </div>
+
+                <!-- Business Address -->
+                <div class="mb-4">
+                    <label for="businessAddress" class="block text-sm font-medium text-gray-700">Business Address</label>
+                    <textarea id="businessAddress" 
+                              class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-orange-300" 
+                              placeholder="Enter your business address" rows="4" required></textarea>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="mb-4">
+                    <label for="phoneNumber" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                    <input type="tel" id="phoneNumber" 
+                           class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-orange-300" 
+                           placeholder="Enter your phone number" required>
+                </div>
+
+                <!-- Bank Account or Payment Details -->
+                <div class="mb-4">
+                    <label for="paymentDetails" class="block text-sm font-medium text-gray-700">Bank Account/Payment Details</label>
+                    <input type="text" id="paymentDetails" 
+                           class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-orange-300" 
+                           placeholder="Enter bank account or payment details" required>
+                </div>
+
+                <!-- Business Registration Number (Optional) -->
+                <div class="mb-4">
+                    <label for="registrationNumber" class="block text-sm font-medium text-gray-700">Business Registration Number (Optional)</label>
+                    <input type="text" id="registrationNumber" 
+                           class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-orange-300" 
+                           placeholder="Enter registration number">
+                </div>
+
+                <!-- Upload Verification Documents -->
+                <div class="mb-6">
+                    <label for="documents" class="block text-sm font-medium text-gray-700">Upload Verification Documents</label>
+                    <input id="img1" type="file" id="documents" 
+                           class="input-hover mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-orange-300" 
+                           accept=".pdf,.jpg,.jpeg,.png" multiple>
+                    <p class="mt-1 text-sm text-gray-500">Upload ID, business license, Driven license (JPG, PNG)</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" 
+                            class="button-hover w-full bg-orange-500 text-white px-4 py-2 rounded-md font-medium hover:bg-orange-600" onclick="registerSeller();">
+                        Register as Seller
+                    </button>
+                </div>
+          
+        </div>
+    </div>
+    <script src="js/sellerregister.js"></script>
+</body>
+</html>

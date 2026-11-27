@@ -44,39 +44,6 @@ Make sure you have installed:
 - NetBeans IDE
 - Apache Ant (or the Ant integration provided by NetBeans)
 
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/Kavinda098/ShopLink.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd ShopLink
-```
-
-**3. Open the project**
-
-Open NetBeans IDE and select:
-
-`File → Open Project`
-
-Choose the cloned `ShopLink` directory.
-
-**4. Build the project**
-
-Right-click the project in NetBeans and select:
-
-`Clean and Build`
-
-**5. Run the application**
-
-Right-click the project and select:
-
-`Run`
 
 ## 🎯 Project Objective
 
